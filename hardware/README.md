@@ -16,10 +16,9 @@ As per CERN-OHL-S v2 section 4, should you produce hardware based on this source
 
 | Folder | What it is |
 |---|---|
-| `cad/` | Fusion source file of the whole arm: `braccio.f3d` |
+| `cad/` | The whole arm: `braccio.f3d` for Fusion, `braccio.step` for any other CAD |
 | `stl/` | Printable parts, in millimetres: arm and two-finger gripper. The servos (Feetech STS3215) and the emergency stop button, with its own enclosure, are bought, not printed |
 | `urdf/` | `kheiron.urdf` and the multibody data (masses, centres of mass, inertias), with `genera.py` to regenerate them |
 
-STEP exports will be added for people who don't use Fusion.
 
 **Status:** the arm is being printed and assembled for the first time. Expect changes.
