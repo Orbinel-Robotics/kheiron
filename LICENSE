@@ -1,0 +1,6 @@
+This repository uses two licenses:
+
+- hardware/  CERN Open Hardware Licence Version 2 - Strongly Reciprocal (CERN-OHL-S-2.0), see hardware/LICENSE
+- firmware/ and docs/  MIT License, see firmware/LICENSE
+
+The names Orbinel and Kheiron and the Orbinel logo are not covered by either license.

@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kheiron">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0B0D10">
+<title>Kheiron</title>
+<style>
+:root {
+  --sfondo: #0B0D10;
+  --pannello: #14171C;
+  --riga: #1C2027;
+  --bordo: #2A2F38;
+  --testo: #F2F1EC;
+  --tenue: #8A94A3;
+  --accento: #FF6B2C;
+  --accento-testo: #0B0D10;
+  --rosso: #E5484D;
+  --rosso-tenue: #3A1618;
+  --verde: #3DBA6F;
+  --giallo: #E8B33A;
+  --evidenza: #2B2116;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --sfondo: #F2F1EC;
+    --pannello: #FBFAF6;
+    --riga: #ECEAE3;
+    --bordo: #D9D7CF;
+    --testo: #0B0D10;
+    --tenue: #5C6470;
+    --accento: #C4501A;
+    --accento-testo: #FFFFFF;
+    --rosso: #C9302C;
+    --rosso-tenue: #F8E1DF;
+    --verde: #1F8A4C;
+    --giallo: #9A6A00;
+    --evidenza: #FBE6D6;
+    color-scheme: light;
+  }
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  background: var(--sfondo);
+  color: var(--testo);
+  font: 400 16px/1.5 -apple-system, system-ui, "Segoe UI", Roboto, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  display: flex;
+  flex-direction: column;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+b, strong, h1, h2, button, th { font-weight: 600; }
+button {
+  font: inherit;
+  font-weight: 600;
+  min-height: 48px;
+  padding: 0 24px;
+  border-radius: 8px;
+  border: 1px solid var(--bordo);
+  background: var(--pannello);
+  color: var(--testo);
+  cursor: pointer;
+}
+button:disabled { opacity: .35; cursor: default; }
+button.primario { background: var(--accento); border-color: var(--accento); color: var(--accento-testo); }
+button.pericolo { background: var(--rosso); border-color: var(--rosso); color: #fff; }
+button.piccolo { min-height: 40px; padding: 0 16px; }
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--bordo);
+}
+header h1 { font-size: 20px; }
+.rete { color: var(--tenue); font-size: 14px; }
+.spazio { flex: 1; }
+.pastiglia {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--riga);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.punto { width: 8px; height: 8px; border-radius: 50%; background: var(--tenue); }
+.s-IN_ESECUZIONE .punto { background: var(--verde); }
+.s-IN_PAUSA .punto, .s-ERRORE .punto { background: var(--giallo); }
+.s-EMERGENZA .punto, .s-SCOLLEGATO .punto { background: var(--rosso); }
+#stop { min-width: 120px; min-height: 56px; font-size: 18px; }
+
+nav { display: flex; gap: 8px; padding: 16px 24px 0; }
+nav button { border: none; background: none; color: var(--tenue); border-bottom: 2px solid transparent; border-radius: 0; padding: 0 16px; }
+nav button[aria-selected="true"] { color: var(--testo); border-bottom-color: var(--accento); }
+
+main { flex: 1; overflow: auto; padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+.avviso { padding: 16px; border-radius: 8px; border: 1px solid var(--bordo); background: var(--pannello); }
+.avviso.grave { background: var(--rosso-tenue); border-color: var(--rosso); }
+.avviso .codice { font-weight: 600; margin-right: 8px; }
+.nascosto { display: none !important; }
+
+.pannello { background: var(--pannello); border: 1px solid var(--bordo); border-radius: 8px; }
+.elenco-vuoto { padding: 24px; color: var(--tenue); }
+.programma {
+  display: flex; align-items: center; gap: 16px;
+  padding: 16px; border-top: 1px solid var(--bordo);
+}
+.programma:first-child { border-top: none; }
+.programma .nome { flex: 1; overflow-wrap: anywhere; }
+.programma.scelto .nome { color: var(--accento); }
+.programma .peso { color: var(--tenue); font-size: 14px; white-space: nowrap; }
+.barra { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.tenue { color: var(--tenue); }
+.errori { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+
+#codice {
+  font: 400 15px/1.6 ui-monospace, "SF Mono", Menlo, monospace;
+  overflow: auto;
+  max-height: calc(100vh - 360px);
+  min-height: 240px;
+  padding: 8px 0;
+}
+#codice > div { display: flex; gap: 16px; padding: 0 16px; white-space: pre; }
+#codice span { color: var(--tenue); min-width: 48px; text-align: right; user-select: none; }
+#codice .attiva { background: var(--evidenza); }
+#codice .attiva span { color: var(--accento); }
+#codice .sbagliata { background: var(--rosso-tenue); }
+
+.griglia { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 16px; }
+.valore { padding: 16px; }
+.valore .etichetta { color: var(--tenue); font-size: 14px; }
+.valore .numero { font-size: 28px; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 640px) {
+  header { flex-wrap: wrap; padding: 16px; }
+  nav, main { padding-left: 16px; padding-right: 16px; }
+  #stop { min-width: 96px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Kheiron</h1>
+    <div class="rete" id="rete">—</div>
+  </div>
+  <div class="spazio"></div>
+  <div class="pastiglia s-SCOLLEGATO" id="pastiglia"><i class="punto"></i><span id="stato">Collegamento…</span></div>
+  <button class="pericolo" id="stop">Stop</button>
+</header>
+
+<nav role="tablist">
+  <button role="tab" data-scheda="programmi" aria-selected="true">Programmi</button>
+  <button role="tab" data-scheda="esecuzione" aria-selected="false">Esecuzione</button>
+  <button role="tab" data-scheda="robot" aria-selected="false">Robot</button>
+</nav>
+
+<main>
+  <div class="avviso grave nascosto" id="avvisoScollegato">Il tablet non riceve risposta dal robot. Controlla di essere collegato alla rete Wi-Fi del robot.</div>
+  <div class="avviso grave nascosto" id="avvisoFungo">Fungo premuto: il robot è fermo. Rilascialo, poi premi Riprendi o Avvia.</div>
+  <div class="avviso nascosto" id="avvisoComputer">Il robot è collegato a Motion sul computer. Per avviare un programma dal tablet, chiudi prima il collegamento in Motion.</div>
+  <div class="avviso nascosto" id="avvisoComando">Un altro tablet sta comandando il robot. Da qui puoi solo mettere in pausa o fermare.</div>
+  <div class="avviso grave nascosto" id="avvisoErrore"></div>
+  <div class="avviso nascosto" id="avvisoMessaggio"></div>
+
+  <section id="programmi" class="scheda">
+    <div class="barra" style="margin-bottom:16px">
+      <button class="primario" id="carica">Carica programma</button>
+      <input type="file" id="file" accept=".orb,text/plain" class="nascosto">
+      <span class="tenue" id="liberi"></span>
+    </div>
+    <div class="pannello" id="elenco"><div class="elenco-vuoto">Caricamento dell'elenco…</div></div>
+  </section>
+
+  <section id="esecuzione" class="scheda nascosto">
+    <div class="barra" style="margin-bottom:16px">
+      <strong id="nomeProgramma">Nessun programma scelto</strong>
+      <span class="tenue" id="giro"></span>
+      <div class="spazio"></div>
+      <button class="primario" id="avvia">Avvia</button>
+      <button id="pausa">Pausa</button>
+      <button id="riprendi">Riprendi</button>
+    </div>
+    <div class="pannello" id="codice"><div class="tenue" style="padding:0 16px">Scegli un programma nella scheda Programmi.</div></div>
+  </section>
+
+  <section id="robot" class="scheda nascosto">
+    <div class="griglia" id="valori"></div>
+    <p class="tenue" style="margin-top:16px" id="notaRobot"></p>
+  </section>
+</main>
+
+<script>
+'use strict';
+const $ = s => document.querySelector(s);
+const NOMI_STATO = {
+  PRONTO: 'Pronto', IN_ESECUZIONE: 'In esecuzione', IN_PAUSA: 'In pausa',
+  FERMO: 'Fermo', ERRORE: 'Errore', EMERGENZA: 'Emergenza', SCOLLEGATO: 'Scollegato',
+};
+const NOMI_VALORI = ['J1 base', 'J2 spalla', 'J3 gomito', 'J4 rollio', 'J5 polso', 'J6 rollio pinza'];
+const virgola = (x, cifre) => x.toFixed(cifre).replace('.', ',');
+
+let stato = null;
+let falliti = 0;
+let testoDi;                 // programma di cui è caricato il testo
+let righe = [];              // elementi delle righe del codice
+let rigaAttiva = 0;
+let righeSbagliate = [];
+let schedaAperta = 'programmi';
+let timerMessaggio = 0;
+
+// --- comunicazione ---
+async function chiedi(metodo, percorso, corpo) {
+  const ctrl = new AbortController();
+  const t = setTimeout(() => ctrl.abort(), corpo ? 30000 : 4000);
+  try {
+    const r = await fetch(percorso, { method: metodo, body: corpo, signal: ctrl.signal, cache: 'no-store' });
+    const tipo = r.headers.get('content-type') || '';
+    const dati = tipo.includes('json') ? await r.json() : await r.text();
+    return { ok: r.ok, codice: r.status, dati };
+  } catch (e) {
+    return { ok: false, codice: 0, dati: { motivo: 'nessuna risposta dal robot' } };
+  } finally {
+    clearTimeout(t);
+  }
+}
+
+function messaggio(testo, grave) {
+  const m = $('#avvisoMessaggio');
+  m.textContent = testo;
+  m.className = 'avviso' + (grave ? ' grave' : '');
+  clearTimeout(timerMessaggio);
+  timerMessaggio = setTimeout(() => m.classList.add('nascosto'), grave ? 12000 : 5000);
+}
+
+// errori del programma: elenco, e righe evidenziate nel codice
+function mostraErrori(dati, nome) {
+  const m = $('#avvisoMessaggio');
+  clearTimeout(timerMessaggio);
+  m.className = 'avviso grave';
+  m.textContent = '';
+  const titolo = document.createElement('div');
+  titolo.textContent = (nome ? nome + ': ' : '') + (dati.motivo || 'il programma contiene errori');
+  m.append(titolo);
+  const ul = document.createElement('ul');
+  ul.className = 'errori';
+  const errori = dati.errori || [];
+  for (const e of errori) {
+    const li = document.createElement('li');
+    const c = document.createElement('span');
+    c.className = 'codice';
+    c.textContent = e.codice;
+    li.append(c, (e.riga ? 'Riga ' + e.riga + ': ' : '') + e.messaggio);
+    ul.append(li);
+  }
+  if (dati.totale > errori.length) {
+    const li = document.createElement('li');
+    li.textContent = 'e altri ' + (dati.totale - errori.length) + ' errori';
+    ul.append(li);
+  }
+  m.append(ul);
+  righeSbagliate = errori.map(e => e.riga).filter(Boolean);
+  evidenziaSbagliate();
+}
+
+async function comando(percorso, cosa) {
+  const r = await chiedi('POST', percorso);
+  if (r.ok) { $('#avvisoMessaggio').classList.add('nascosto'); return true; }
+  if (r.codice === 422) mostraErrori(r.dati, stato && stato.programma);
+  else messaggio((cosa ? cosa + ': ' : '') + (r.dati.motivo || 'comando non riuscito'), true);
+  return false;
+}
+
+// --- stato ---
+async function aggiornaStato() {
+  const r = await chiedi('GET', '/api/stato');
+  if (r.ok) { stato = r.dati; falliti = 0; } else { falliti++; }
+  disegna();
+  setTimeout(aggiornaStato, 300);
+}
+
+async function aggiornaStatoSubito() {
+  const r = await chiedi('GET', '/api/stato');
+  if (r.ok) { stato = r.dati; falliti = 0; disegna(); }
+}
+
+function disegna() {
+  const collegato = !!stato && falliti < 4;
+  const s = collegato ? stato.stato : 'SCOLLEGATO';
+  $('#pastiglia').className = 'pastiglia s-' + s;
+  $('#stato').textContent = NOMI_STATO[s] || s;
+  $('#avvisoScollegato').classList.toggle('nascosto', collegato || falliti < 4);
+  if (!stato) return;
+  $('#rete').textContent = stato.rete + ' · ' + stato.robot;
+
+  $('#avvisoFungo').classList.toggle('nascosto', !stato.fungo);
+  $('#avvisoComputer').classList.toggle('nascosto', !stato.computer);
+  $('#avvisoComando').classList.toggle('nascosto', stato.comando);
+
+  const e = $('#avvisoErrore');
+  if (stato.errore && stato.errore.codice !== 'E60') {
+    const testo = stato.errore.codice + (stato.errore.riga ? ' · riga ' + stato.errore.riga : '') + ': ' + stato.errore.messaggio;
+    if (e.textContent !== testo) e.textContent = testo;
+    e.classList.remove('nascosto');
+  } else {
+    e.classList.add('nascosto');
+  }
+
+  // pulsanti
+  const attivo = ['IN_ESECUZIONE', 'IN_PAUSA', 'ERRORE'].includes(s);
+  $('#avvia').disabled = !collegato || !stato.programma || attivo || s === 'EMERGENZA' || !stato.comando || stato.computer;
+  $('#pausa').disabled = !collegato || s !== 'IN_ESECUZIONE';
+  $('#riprendi').disabled = !collegato || !(s === 'IN_PAUSA' || s === 'ERRORE') || !stato.comando || stato.computer;
+  $('#stop').disabled = !collegato;
+  $('#carica').disabled = !collegato || attivo || !stato.comando;
+
+  // esecuzione
+  $('#nomeProgramma').textContent = stato.programma || 'Nessun programma scelto';
+  $('#giro').textContent = stato.loop ? 'giro ' + stato.loop[0] + ' di ' + stato.loop[1]
+    : (stato.completato ? 'completato' : '');
+  if (stato.programma !== testoDi) caricaTesto(stato.programma);
+  evidenziaRiga(attivo || s === 'EMERGENZA' ? stato.riga : 0);
+
+  if (schedaAperta === 'robot') disegnaRobot();
+}
+
+function disegnaRobot() {
+  const v = $('#valori');
+  const voci = [];
+  if (stato.giunti) {
+    stato.giunti.forEach((g, i) => voci.push([NOMI_VALORI[i], virgola(g, 1) + '°']));
+    voci.push(['Pinza', virgola(stato.pinza, 1) + ' mm']);
+    voci.push(['Temperatura più alta', stato.temperatura + ' °C']);
+    voci.push(['Tensione più bassa', virgola(stato.tensione, 1) + ' V']);
+  }
+  voci.push(['Fungo', stato.fungo ? 'Premuto' : 'Rilasciato']);
+  if (v.children.length !== voci.length) {
+    v.textContent = '';
+    for (let i = 0; i < voci.length; i++) {
+      const d = document.createElement('div');
+      d.className = 'pannello valore';
+      d.innerHTML = '<div class="etichetta"></div><div class="numero"></div>';
+      v.append(d);
+    }
+  }
+  voci.forEach(([etichetta, valore], i) => {
+    v.children[i].children[0].textContent = etichetta;
+    v.children[i].children[1].textContent = valore;
+  });
+  $('#notaRobot').textContent = stato.giunti ? ''
+    : (stato.computer ? 'Il robot è collegato a Motion: i valori si vedono lì.'
+      : 'I servo non rispondono: controlla alimentazione e cavi.');
+}
+
+// --- codice del programma ---
+async function caricaTesto(nome) {
+  testoDi = nome;
+  righe = [];
+  rigaAttiva = 0;
+  const c = $('#codice');
+  const nota = t => { c.innerHTML = '<div class="tenue"></div>'; c.firstChild.textContent = t; };
+  if (!nome) { nota('Scegli un programma nella scheda Programmi.'); return; }
+  nota('Caricamento…');
+  const r = await chiedi('GET', '/api/programma?nome=' + encodeURIComponent(nome));
+  if (testoDi !== nome) return;
+  if (!r.ok) { nota('Non riesco a leggere il programma.'); testoDi = undefined; return; }
+  const frammento = document.createDocumentFragment();
+  String(r.dati).replace(/\r/g, '').replace(/\n$/, '').split('\n').forEach((t, i) => {
+    const d = document.createElement('div');
+    const n = document.createElement('span');
+    n.textContent = i + 1;
+    d.append(n, t);
+    frammento.append(d);
+    righe.push(d);
+  });
+  c.textContent = '';
+  c.append(frammento);
+  righeSbagliate = [];
+}
+
+function evidenziaRiga(n) {
+  if (n === rigaAttiva) return;
+  if (righe[rigaAttiva - 1]) righe[rigaAttiva - 1].classList.remove('attiva');
+  rigaAttiva = n;
+  const d = righe[n - 1];
+  if (!d) return;
+  d.classList.add('attiva');
+  if (schedaAperta === 'esecuzione') d.scrollIntoView({ block: 'center' });
+}
+
+function evidenziaSbagliate() {
+  righe.forEach(d => d.classList.remove('sbagliata'));
+  for (const n of righeSbagliate) if (righe[n - 1]) righe[n - 1].classList.add('sbagliata');
+}
+
+// --- elenco dei programmi ---
+async function aggiornaElenco() {
+  const r = await chiedi('GET', '/api/programmi');
+  const el = $('#elenco');
+  const vuoto = t => { el.innerHTML = '<div class="elenco-vuoto"></div>'; el.firstChild.textContent = t; };
+  if (!r.ok) { vuoto('Non riesco a leggere l\'elenco dei programmi.'); return; }
+  $('#liberi').textContent = 'Spazio libero sul robot: ' + Math.floor(r.dati.liberi / 1024) + ' KB';
+  const lista = r.dati.programmi.sort((a, b) => a.nome.localeCompare(b.nome));
+  if (!lista.length) { vuoto('Nessun programma sul robot. Carica un file .orb esportato dall\'editor.'); return; }
+  el.textContent = '';
+  for (const p of lista) {
+    const riga = document.createElement('div');
+    riga.className = 'programma' + (stato && stato.programma === p.nome ? ' scelto' : '');
+    const nome = document.createElement('div');
+    nome.className = 'nome';
+    nome.textContent = p.nome;
+    const peso = document.createElement('div');
+    peso.className = 'peso';
+    peso.textContent = p.byte < 1024 ? p.byte + ' byte' : virgola(p.byte / 1024, 1) + ' KB';
+    const scegli = document.createElement('button');
+    scegli.className = 'piccolo primario';
+    scegli.textContent = 'Scegli';
+    scegli.onclick = async () => {
+      if (await comando('/api/seleziona?nome=' + encodeURIComponent(p.nome), 'Scegli')) {
+        await aggiornaStatoSubito();
+        apri('esecuzione');
+      }
+    };
+    const elimina = document.createElement('button');
+    elimina.className = 'piccolo';
+    elimina.textContent = 'Elimina';
+    elimina.onclick = async () => {
+      if (!confirm('Eliminare ' + p.nome + ' dal robot?')) return;
+      const r = await chiedi('DELETE', '/api/programma?nome=' + encodeURIComponent(p.nome));
+      if (!r.ok) messaggio('Elimina: ' + (r.dati.motivo || 'non riuscito'), true);
+      aggiornaElenco();
+    };
+    riga.append(nome, peso, scegli, elimina);
+    el.append(riga);
+  }
+}
+
+$('#carica').onclick = () => $('#file').click();
+$('#file').onchange = async () => {
+  const f = $('#file').files[0];
+  $('#file').value = '';
+  if (!f) return;
+  if (f.size > 256 * 1024) { messaggio(f.name + ': il file supera 256 KB', true); return; }
+  messaggio('Caricamento di ' + f.name + '…');
+  const dati = new FormData();
+  dati.append('file', f, f.name);
+  const r = await chiedi('POST', '/api/programmi', dati);
+  if (r.ok) messaggio(r.dati.nome + ' caricato e controllato: nessun errore.');
+  else if (r.codice === 422) mostraErrori(r.dati, f.name);
+  else messaggio(f.name + ': ' + (r.dati.motivo || 'caricamento non riuscito'), true);
+  aggiornaElenco();
+};
+
+$('#avvia').onclick = () => comando('/api/avvia', 'Avvia');
+$('#pausa').onclick = () => comando('/api/pausa', 'Pausa');
+$('#riprendi').onclick = () => comando('/api/riprendi', 'Riprendi');
+$('#stop').onclick = () => comando('/api/stop', 'Stop');
+
+// --- schede ---
+function apri(nome) {
+  schedaAperta = nome;
+  document.querySelectorAll('nav button').forEach(b => b.setAttribute('aria-selected', b.dataset.scheda === nome));
+  document.querySelectorAll('.scheda').forEach(s => s.classList.toggle('nascosto', s.id !== nome));
+  if (nome === 'programmi') aggiornaElenco();
+  if (nome === 'esecuzione' && righe[rigaAttiva - 1]) righe[rigaAttiva - 1].scrollIntoView({ block: 'center' });
+  if (nome === 'robot' && stato) disegnaRobot();
+}
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => apri(b.dataset.scheda));
+
+aggiornaStato();
+aggiornaElenco();
+</script>
+</body>
+</html>

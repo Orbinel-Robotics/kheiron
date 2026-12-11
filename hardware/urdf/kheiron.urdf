@@ -1,0 +1,113 @@
+<?xml version="1.0"?>
+<!-- Kheiron, Orbinel Robotics. Generato da multibody/genera.py dal CAD in Fusion.
+     Posa zero = posa di riposo (braccio verticale, avambraccio orizzontale lungo x).
+     Masse e inerzie: stima nominale (pezzi stampati al 75 % pieni, servo 55 g da catalogo).
+     Attriti e smorzamenti NON misurati: valori a zero, da identificare sul robot. -->
+<robot name="kheiron">
+  <link name="base">
+    <inertial><origin xyz="0.00119909 -0.000138922 0.0444921" rpy="0 0 0"/><mass value="0.42085"/>
+      <inertia ixx="5.4037e-04" ixy="-1.8202e-06" ixz="7.1872e-06" iyy="5.2787e-04" iyz="-1.5832e-06" izz="5.9936e-04"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../stl/base.stl" scale="0.001 0.001 0.001"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../stl/base.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../stl/base_fondo.stl" scale="0.001 0.001 0.001"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../stl/base_fondo.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+  </link>
+  <link name="torretta">
+    <inertial><origin xyz="2.85724e-05 2.77564e-18 0.0244934" rpy="0 0 0"/><mass value="0.22028"/>
+      <inertia ixx="1.9930e-04" ixy="2.2307e-19" ixz="-6.8566e-08" iyy="1.2105e-04" iyz="-5.9292e-20" izz="1.9528e-04"/></inertial>
+    <visual><origin xyz="0 0 -0.08" rpy="0 0 0"/><geometry><mesh filename="../stl/torretta_j2.stl" scale="0.001 0.001 0.001"/></geometry></visual>
+    <collision><origin xyz="0 0 -0.08" rpy="0 0 0"/><geometry><mesh filename="../stl/torretta_j2.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+  </link>
+  <link name="braccio">
+    <inertial><origin xyz="-0.00130483 -1.03812e-05 0.0780159" rpy="0 0 0"/><mass value="0.15581"/>
+      <inertia ixx="4.2273e-04" ixy="-7.2694e-08" ixz="1.7738e-06" iyy="3.6673e-04" iyz="-3.3020e-07" izz="1.0020e-04"/></inertial>
+    <visual><origin xyz="0 0 -0.125" rpy="0 0 0"/><geometry><mesh filename="../stl/braccio.stl" scale="0.001 0.001 0.001"/></geometry></visual>
+    <collision><origin xyz="0 0 -0.125" rpy="0 0 0"/><geometry><mesh filename="../stl/braccio.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+  </link>
+  <link name="avambraccio">
+    <inertial><origin xyz="0.0500052 -0.0018401 0.0128318" rpy="0 0 0"/><mass value="0.13016"/>
+      <inertia ixx="6.5964e-05" ixy="-2.1825e-06" ixz="-1.2563e-05" iyy="9.0585e-05" iyz="-2.7900e-06" izz="9.4146e-05"/></inertial>
+    <visual><origin xyz="0 0 -0.255" rpy="0 0 0"/><geometry><mesh filename="../stl/avambraccio.stl" scale="0.001 0.001 0.001"/></geometry></visual>
+    <collision><origin xyz="0 0 -0.255" rpy="0 0 0"/><geometry><mesh filename="../stl/avambraccio.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+  </link>
+  <link name="polso_a">
+    <inertial><origin xyz="0.038981 2.41649e-05 1.95659e-08" rpy="0 0 0"/><mass value="0.08175"/>
+      <inertia ixx="1.5292e-05" ixy="-1.2474e-07" ixz="-8.3917e-13" iyy="2.8901e-05" iyz="9.0789e-13" izz="2.9379e-05"/></inertial>
+    <visual><origin xyz="-0.076 0 -0.255" rpy="0 0 0"/><geometry><mesh filename="../stl/polso_a.stl" scale="0.001 0.001 0.001"/></geometry></visual>
+    <collision><origin xyz="-0.076 0 -0.255" rpy="0 0 0"/><geometry><mesh filename="../stl/polso_a.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+  </link>
+  <link name="polso_b">
+    <inertial><origin xyz="0.0413042 -0.00183899 0.0130888" rpy="0 0 0"/><mass value="0.12767"/>
+      <inertia ixx="6.3576e-05" ixy="-1.7783e-06" ixz="-9.6989e-06" iyy="7.4253e-05" iyz="-2.7888e-06" izz="7.6612e-05"/></inertial>
+    <visual><origin xyz="-0.13 0 -0.255" rpy="0 0 0"/><geometry><mesh filename="../stl/polso_b.stl" scale="0.001 0.001 0.001"/></geometry></visual>
+    <collision><origin xyz="-0.13 0 -0.255" rpy="0 0 0"/><geometry><mesh filename="../stl/polso_b.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+  </link>
+  <link name="utensile">
+    <inertial><origin xyz="0.0360607 8.60687e-05 0.00546151" rpy="0 0 0"/><mass value="0.11148"/>
+      <inertia ixx="4.0577e-05" ixy="-1.2096e-07" ixz="-6.8884e-06" iyy="5.3771e-05" iyz="-2.2679e-07" izz="5.2968e-05"/></inertial>
+    <visual><origin xyz="-0.196 0 -0.255" rpy="0 0 0"/><geometry><mesh filename="../stl/flangia.stl" scale="0.001 0.001 0.001"/></geometry></visual>
+    <collision><origin xyz="-0.196 0 -0.255" rpy="0 0 0"/><geometry><mesh filename="../stl/flangia.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <visual><origin xyz="-0.196 0 -0.255" rpy="0 0 0"/><geometry><mesh filename="../stl/pinza_palmo.stl" scale="0.001 0.001 0.001"/></geometry></visual>
+    <collision><origin xyz="-0.196 0 -0.255" rpy="0 0 0"/><geometry><mesh filename="../stl/pinza_palmo.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <visual><origin xyz="-0.196 0 -0.255" rpy="0 0 0"/><geometry><mesh filename="../stl/pinza_coperchio.stl" scale="0.001 0.001 0.001"/></geometry></visual>
+    <collision><origin xyz="-0.196 0 -0.255" rpy="0 0 0"/><geometry><mesh filename="../stl/pinza_coperchio.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <visual><origin xyz="-0.196 0 -0.255" rpy="0 0 0"/><geometry><mesh filename="../stl/pinza_pignone.stl" scale="0.001 0.001 0.001"/></geometry></visual>
+    <collision><origin xyz="-0.196 0 -0.255" rpy="0 0 0"/><geometry><mesh filename="../stl/pinza_pignone.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+  </link>
+  <link name="dito_sx">
+    <inertial><origin xyz="0.082803 0.0130994 0.0185036" rpy="0 0 0"/><mass value="0.00680"/>
+      <inertia ixx="6.5760e-07" ixy="-3.5464e-07" ixz="3.3120e-07" iyy="1.6613e-06" iyz="1.4812e-07" izz="1.8496e-06"/></inertial>
+    <visual><origin xyz="-0.196 0 -0.255" rpy="0 0 0"/><geometry><mesh filename="../stl/pinza_dito_sx.stl" scale="0.001 0.001 0.001"/></geometry></visual>
+    <collision><origin xyz="-0.196 0 -0.255" rpy="0 0 0"/><geometry><mesh filename="../stl/pinza_dito_sx.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+  </link>
+  <link name="dito_dx">
+    <inertial><origin xyz="0.0720688 -0.0135911 0.0203594" rpy="0 0 0"/><mass value="0.00819"/>
+      <inertia ixx="8.8379e-07" ixy="8.3461e-07" ixz="9.8498e-07" iyy="5.7660e-06" iyz="-1.0498e-07" izz="5.8036e-06"/></inertial>
+    <visual><origin xyz="-0.196 0 -0.255" rpy="0 0 0"/><geometry><mesh filename="../stl/pinza_dito_dx.stl" scale="0.001 0.001 0.001"/></geometry></visual>
+    <collision><origin xyz="-0.196 0 -0.255" rpy="0 0 0"/><geometry><mesh filename="../stl/pinza_dito_dx.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+  </link>
+  <joint name="J1" type="revolute"><parent link="base"/><child link="torretta"/>
+    <origin xyz="0 0 0.08" rpy="0 0 0"/><axis xyz="0 0 1"/>
+    <limit lower="-2.6180" upper="2.6180" effort="2.942" velocity="4.717"/>
+    <dynamics damping="0" friction="0"/>  <!-- da misurare -->
+  </joint>
+  <joint name="J2" type="revolute"><parent link="torretta"/><child link="braccio"/>
+    <origin xyz="0 0 0.045" rpy="0 0 0"/><axis xyz="0 1 0"/>
+    <limit lower="-1.7453" upper="1.7453" effort="5.884" velocity="4.717"/>
+    <dynamics damping="0" friction="0"/>  <!-- da misurare -->
+  </joint>
+  <joint name="J3" type="revolute"><parent link="braccio"/><child link="avambraccio"/>
+    <origin xyz="0 0 0.13" rpy="0 0 0"/><axis xyz="0 1 0"/>
+    <limit lower="-2.0944" upper="0.7854" effort="2.942" velocity="4.717"/>
+    <dynamics damping="0" friction="0"/>  <!-- da misurare -->
+  </joint>
+  <joint name="J4" type="revolute"><parent link="avambraccio"/><child link="polso_a"/>
+    <origin xyz="0.076 0 0" rpy="0 0 0"/><axis xyz="1 0 0"/>
+    <limit lower="-2.9671" upper="2.9671" effort="2.942" velocity="4.717"/>
+    <dynamics damping="0" friction="0"/>  <!-- da misurare -->
+  </joint>
+  <joint name="J5" type="revolute"><parent link="polso_a"/><child link="polso_b"/>
+    <origin xyz="0.054 0 0" rpy="0 0 0"/><axis xyz="0 1 0"/>
+    <limit lower="-1.6581" upper="1.6581" effort="2.942" velocity="4.717"/>
+    <dynamics damping="0" friction="0"/>  <!-- da misurare -->
+  </joint>
+  <joint name="J6" type="revolute"><parent link="polso_b"/><child link="utensile"/>
+    <origin xyz="0.066 0 0" rpy="0 0 0"/><axis xyz="1 0 0"/>
+    <limit lower="-2.9671" upper="2.9671" effort="2.942" velocity="4.717"/>
+    <dynamics damping="0" friction="0"/>  <!-- da misurare -->
+  </joint>
+  <joint name="dito_sx" type="prismatic"><parent link="utensile"/><child link="dito_sx"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/><axis xyz="0 1 0"/>
+    <limit lower="-0.0120" upper="0.0080" effort="122.583" velocity="0.057"/>
+    <dynamics damping="0" friction="0"/>  <!-- da misurare -->
+  </joint>
+  <joint name="dito_dx" type="prismatic"><parent link="utensile"/><child link="dito_dx"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/><axis xyz="0 -1 0"/>
+    <limit lower="-0.0120" upper="0.0080" effort="122.583" velocity="0.057"/>
+    <mimic joint="dito_sx" multiplier="1" offset="0"/>
+    <dynamics damping="0" friction="0"/>  <!-- da misurare -->
+  </joint>
+  <link name="tcp"/>
+  <joint name="tcp_fisso" type="fixed"><parent link="utensile"/><child link="tcp"/>
+    <origin xyz="0.091 0 0.02" rpy="0 0 0"/></joint>
+</robot>
