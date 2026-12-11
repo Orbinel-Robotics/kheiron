@@ -1,6 +1,5 @@
 .DS_Store
 *.db
-.claude-flow/
 .venv/
 __pycache__/
 firmware/kheiron_test/test_orb
