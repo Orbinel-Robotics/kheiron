@@ -1,6 +1,6 @@
 # Kheiron: dati per la simulazione multibody
 
-Dati ricavati il 27/11/2026 dal CAD in Fusion (`cad/braccio.f3d`, versione del 25/11/2026 con gli inserti).
+Dati ricavati il 27/11/2026 dal CAD in Fusion (`cad/kheiron.f3d`, versione del 25/11/2026 con gli inserti).
 Il robot non è ancora stampato: ogni valore dice da dove viene e quanto ci si può fidare.
 
 File in questa cartella:

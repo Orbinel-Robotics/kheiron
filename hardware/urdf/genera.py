@@ -35,10 +35,10 @@ LINKS = [
     ('dito_sx', ['Pinza dito sx'], (196, 0, 255)),
     ('dito_dx', ['Pinza dito dx'], (196, 0, 255)),
 ]
-MESH = {'base': ['base', 'base_fondo'], 'torretta': ['torretta_j2'], 'braccio': ['braccio'],
-        'avambraccio': ['avambraccio'], 'polso_a': ['polso_a'], 'polso_b': ['polso_b'],
-        'utensile': ['flangia', 'pinza_palmo', 'pinza_coperchio', 'pinza_pignone'],
-        'dito_sx': ['pinza_dito_sx'], 'dito_dx': ['pinza_dito_dx']}
+MESH = {'base': ['base', 'base_bottom'], 'torretta': ['turret_j2'], 'braccio': ['upper_arm'],
+        'avambraccio': ['forearm'], 'polso_a': ['wrist_a'], 'polso_b': ['wrist_b'],
+        'utensile': ['flange', 'gripper_palm', 'gripper_lid', 'gripper_pinion'],
+        'dito_sx': ['gripper_finger_left'], 'dito_dx': ['gripper_finger_right']}
 # giunto, padre, figlio, tipo, asse, limiti, coppia massima (N·m o N), velocità (rad/s o m/s)
 JOINTS = [
     ('J1', 'base', 'torretta', 'revolute', (0, 0, 1), (-150, 150), STALL_NM, SPEED),
